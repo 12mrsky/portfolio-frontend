@@ -12,7 +12,7 @@ export interface Project {
   imageUrl?: string;
 
   githubUrl?: string;
-  liveUrl?: string; // ✅ FIX ADDED
+  liveUrl?: string;
 }
 
 @Injectable({
@@ -20,7 +20,8 @@ export interface Project {
 })
 export class ProjectService {
 
-  private apiUrl = 'http://localhost:5090/api/projects';
+  // 🔥 UPDATED LIVE API URL
+  private apiUrl = 'https://portfolio-backend-5zgs.onrender.com/api/projects';
 
   constructor(private http: HttpClient) {}
 
