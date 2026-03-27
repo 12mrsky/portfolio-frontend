@@ -1,0 +1,53 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+}
+
+.hero h2 {
+  margin-top: 10px;
+  color: #38bdf8;
+}
+
+.hero p {
+  margin-top: 15px;
+}
+
+.hero-btn {
+  margin-top: 25px;
+}
+.premium-btn {
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.premium-btn::before {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 100%;
+  background: white;
+  top: 0;
+  left: 0;
+  opacity: 0.2;
+  transition: 0.4s;
+}
+
+.premium-btn:hover::before {
+  width: 100%;
+}
+
+.premium-btn:hover {
+  transform: scale(1.08);
+}

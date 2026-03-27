@@ -1,0 +1,194 @@
+/* 🌐 FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* 🎨 THEME */
+:root {
+  --bg-primary: #020617;
+  --bg-secondary: #0f172a;
+  --accent: #38bdf8;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* 🌍 RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🌙 GLOBAL */
+html, body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary)) !important;
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+/* 📦 SECTION (CENTERED LIKE PRO SITES) */
+section {
+  padding: 100px 20px;
+}
+
+section > * {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* 🧠 HEADINGS */
+h1 {
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* 📄 TEXT */
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* 🔗 LINKS */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* 🔘 BUTTON */
+button {
+  padding: 12px 25px;
+  border: none;
+  background: var(--accent);
+  color: black;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #0ea5e9;
+}
+
+/* 🧊 CARD */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* 📐 GRID */
+.grid {
+  display: grid;
+  gap: 25px;
+}
+
+/* Responsive Grid */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ✨ FADE ANIMATION */
+.fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔥 SECTION TITLE */
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* ========================= */
+/* 🔥 SKILLS SECTION */
+/* ========================= */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.skill-card span {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.skill-card p {
+  color: white;
+  font-weight: 500;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 25px rgba(56,189,248,0.6);
+}
+/* 🔥 CONTAINER SYSTEM */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* Better spacing */
+section {
+  padding: 120px 0;
+}
+
+/* Section content center */
+.section-content {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+/* Alternate background */
+section:nth-child(even) {
+  background: rgba(255,255,255,0.02);
+}

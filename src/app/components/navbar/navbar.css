@@ -1,0 +1,27 @@
+.navbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 15px 0;
+}
+
+/* Links */
+.nav-container a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-container a:hover {
+  color: #38bdf8;
+}

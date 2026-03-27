@@ -1,0 +1,22 @@
+# Node
+node_modules/
+dist/
+
+# Angular
+.angular/
+
+# Logs
+npm-debug.log
+
+# .NET
+bin/
+obj/
+
+# Environment
+.env
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
