@@ -43,6 +43,7 @@
     <div *ngIf="!loading && projects.length === 0" class="status">
       No projects found.
     </div>
+    <pre>{{ projects | json }}</pre>
 
   </div>
 </section>
