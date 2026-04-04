@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 /* 🔥 STRONG MODEL */
 export interface Project {
@@ -19,7 +20,7 @@ export interface Project {
 export class ProjectService {
 
   // ✅ FINAL LIVE API URL
-  private apiUrl = 'https://portfolio-backend-5zgs.onrender.com/api/projects';
+  private apiUrl = `${environment.apiUrl}/projects`;
 
   constructor(private http: HttpClient) {}
 
