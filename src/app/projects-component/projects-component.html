@@ -2,10 +2,18 @@
   <div class="container">
     <h2 class="section-title">My Projects</h2>
 
-    <div *ngIf="loading" class="status">Loading projects...</div>
-    <div *ngIf="error" class="status error">{{ error }}</div>
+    <!-- 🔄 Loading -->
+    <div *ngIf="loading" class="status">
+      Loading projects...
+    </div>
 
-    <div class="grid">
+    <!-- ❌ Error -->
+    <div *ngIf="error" class="status error">
+      {{ error }}
+    </div>
+
+    <!-- ✅ Projects -->
+    <div *ngIf="!loading && projects.length > 0" class="grid">
       <div class="project-card" *ngFor="let project of projects">
 
         <img [src]="project.imageUrl" class="project-img" />
@@ -30,5 +38,11 @@
 
       </div>
     </div>
+
+    <!-- 📭 Empty State -->
+    <div *ngIf="!loading && projects.length === 0" class="status">
+      No projects found.
+    </div>
+
   </div>
 </section>
