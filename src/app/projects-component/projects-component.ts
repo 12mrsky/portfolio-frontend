@@ -24,6 +24,7 @@ export class ProjectsComponent implements OnInit {
 
   ngOnInit(): void {
 
+    // ✅ Run AOS only in browser
     if (isPlatformBrowser(this.platformId)) {
       AOS.init({
         duration: 1000,
@@ -34,38 +35,21 @@ export class ProjectsComponent implements OnInit {
     this.loadProjects();
   }
 
-  // ✅ FIXED VERSION
-  loadProjects(retryCount: number = 0): void {
+  // ✅ FINAL FIXED METHOD
+  loadProjects(): void {
     this.loading = true;
 
     this.service.getProjects().subscribe({
       next: (data: Project[]) => {
         console.log('DATA RECEIVED:', data);
 
-        // 🔥 HANDLE EMPTY RESPONSE WITH LIMIT
-        if (!data || data.length === 0) {
+        // 🔥 FORCE CHANGE DETECTION
+        this.projects = [...data];
 
-          if (retryCount < 3) {
-            console.warn(`⚠️ Empty response, retrying... (${retryCount + 1})`);
-
-            setTimeout(() => {
-              this.loadProjects(retryCount + 1);
-            }, 2000);
-
-            return;
-          }
-
-          // ❌ After retries, stop loading
-          this.loading = false;
-          this.error = 'No projects found.';
-          return;
-        }
-
-        // ✅ SUCCESS
-        this.projects = data;
         this.loading = false;
+        this.error = '';
 
-        // ✅ Refresh AOS after data loads
+        // ✅ Refresh animations
         if (isPlatformBrowser(this.platformId)) {
           setTimeout(() => {
             AOS.refresh();
@@ -75,6 +59,7 @@ export class ProjectsComponent implements OnInit {
 
       error: (err) => {
         console.error('API Error:', err);
+
         this.error = 'Unable to load projects.';
         this.loading = false;
       }
