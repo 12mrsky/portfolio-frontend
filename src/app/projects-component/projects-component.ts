@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, Inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ProjectService, Project } from '../services/project.service';
 import { CommonModule } from '@angular/common';
@@ -19,12 +19,12 @@ export class ProjectsComponent implements OnInit {
 
   constructor(
     private service: ProjectService,
+    private cdr: ChangeDetectorRef, // 🔥 IMPORTANT
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit(): void {
 
-    // ✅ Run AOS only in browser
     if (isPlatformBrowser(this.platformId)) {
       AOS.init({
         duration: 1000,
@@ -35,35 +35,35 @@ export class ProjectsComponent implements OnInit {
     this.loadProjects();
   }
 
-loadProjects(): void {
-  this.loading = true;
+  loadProjects(): void {
+    this.loading = true;
 
-  this.service.getProjects().subscribe({
-    next: (data: Project[]) => {
-      console.log('DATA RECEIVED:', data);
+    this.service.getProjects().subscribe({
+      next: (data: Project[]) => {
+        console.log('DATA RECEIVED:', data);
 
-      // 🔥 FORCE UI UPDATE
-      this.projects = [...data];
-
-      // 🔥 FORCE CHANGE DETECTION
-      setTimeout(() => {
+        this.projects = data;
         this.loading = false;
-      }, 0);
+        this.error = '';
 
-      if (isPlatformBrowser(this.platformId)) {
-        setTimeout(() => {
-          AOS.refresh();
-        }, 100);
-      }
-    },
+        // 🔥 FORCE UI UPDATE
+        this.cdr.detectChanges();
 
-    error: (err) => {
-      console.error('API Error:', err);
+        if (isPlatformBrowser(this.platformId)) {
+          setTimeout(() => {
+            AOS.refresh();
+          }, 100);
+        }
+      },
 
-      setTimeout(() => {
+      error: (err) => {
+        console.error('API Error:', err);
+
         this.error = 'Unable to load projects.';
         this.loading = false;
-      }, 0);
-    }
-  });
-}}
+
+        this.cdr.detectChanges();
+      }
+    });
+  }
+}
