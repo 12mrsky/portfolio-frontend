@@ -35,23 +35,31 @@ export class ProjectsComponent implements OnInit {
     this.loadProjects();
   }
 
-  loadProjects(): void {
-    this.service.getProjects().subscribe({
-      next: (data: Project[]) => {
-        this.projects = data;
-        this.loading = false;
+ loadProjects(): void {
+  this.loading = true;
 
-        if (isPlatformBrowser(this.platformId)) {
-          setTimeout(() => {
-            AOS.refresh();
-          }, 100);
-        }
-      },
-      error: (err) => {
-        console.error('API Error:', err);
-        this.error = 'Unable to load projects.';
+  this.service.getProjects().subscribe({
+    next: (data: Project[]) => {
+      console.log('DATA RECEIVED:', data);
+
+      this.projects = data;
+
+      // 🔥 Force UI update
+      setTimeout(() => {
         this.loading = false;
+      }, 0);
+
+      if (isPlatformBrowser(this.platformId)) {
+        setTimeout(() => {
+          AOS.refresh();
+        }, 100);
       }
-    });
-  }
+    },
+    error: (err) => {
+      console.error('API Error:', err);
+      this.error = 'Unable to load projects.';
+      this.loading = false;
+    }
+  });
+}
 }
