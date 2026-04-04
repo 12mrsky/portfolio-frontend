@@ -24,7 +24,6 @@ export class ProjectsComponent implements OnInit {
 
   ngOnInit(): void {
 
-    // ✅ RUN AOS ONLY IN BROWSER
     if (isPlatformBrowser(this.platformId)) {
       AOS.init({
         duration: 1000,
@@ -35,30 +34,50 @@ export class ProjectsComponent implements OnInit {
     this.loadProjects();
   }
 
- loadProjects(): void {
-  this.loading = true;
+  // ✅ FIXED VERSION
+  loadProjects(retryCount: number = 0): void {
+    this.loading = true;
 
-  this.service.getProjects().subscribe({
-    next: (data) => {
-      console.log('DATA RECEIVED:', data);
+    this.service.getProjects().subscribe({
+      next: (data: Project[]) => {
+        console.log('DATA RECEIVED:', data);
 
-      // 🔥 HANDLE EMPTY RESPONSE (IMPORTANT)
-      if (!data || data.length === 0) {
-        console.warn('⚠️ Empty response, retrying...');
-        
-        // retry after 2 sec
-        setTimeout(() => this.loadProjects(), 2000);
-        return;
+        // 🔥 HANDLE EMPTY RESPONSE WITH LIMIT
+        if (!data || data.length === 0) {
+
+          if (retryCount < 3) {
+            console.warn(`⚠️ Empty response, retrying... (${retryCount + 1})`);
+
+            setTimeout(() => {
+              this.loadProjects(retryCount + 1);
+            }, 2000);
+
+            return;
+          }
+
+          // ❌ After retries, stop loading
+          this.loading = false;
+          this.error = 'No projects found.';
+          return;
+        }
+
+        // ✅ SUCCESS
+        this.projects = data;
+        this.loading = false;
+
+        // ✅ Refresh AOS after data loads
+        if (isPlatformBrowser(this.platformId)) {
+          setTimeout(() => {
+            AOS.refresh();
+          }, 100);
+        }
+      },
+
+      error: (err) => {
+        console.error('API Error:', err);
+        this.error = 'Unable to load projects.';
+        this.loading = false;
       }
-
-      this.projects = data;
-      this.loading = false;
-    },
-    error: (err) => {
-      console.error('API Error:', err);
-      this.error = 'Unable to load projects.';
-      this.loading = false;
-    }
-  });
-}
+    });
+  }
 }
